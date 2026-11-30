@@ -2,19 +2,25 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Alternance — Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon alternance — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #13151c;
-      --border: #1f2330;
+      --bg: #0a0c10;
+      --surface: #12141b;
+      --surface-2: #181b24;
+      --border: #222636;
       --accent: #39ff6e;
+      --accent-soft: rgba(57, 255, 110, .1);
       --accent2: #4f8ef7;
-      --text: #e8eaf0;
+      --text: #eef0f5;
+      --text-2: #a8afc0;
       --muted: #6b7080;
-      --radius: 16px;
+      --radius: 18px;
+      --max: 1080px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,10 +29,10 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Instrument Sans', sans-serif;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      line-height: 1.6;
       min-height: 100vh;
-      overflow-x: hidden;
-      padding-top: 64px !important;
+      -webkit-font-smoothing: antialiased;
     }
 
     body::before {
@@ -34,618 +40,413 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(78,142,247,.13) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(57,255,110,.09) 0%, transparent 60%);
+        radial-gradient(ellipse 60% 45% at 85% 0%, rgba(79,142,247,.14), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 0% 90%, rgba(57,255,110,.08), transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
 
-    .cursor {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%,-50%);
-      mix-blend-mode: difference;
-    }
-    .cursor-ring {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(57,255,110,.45);
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%,-50%);
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    header {
-      position: relative;
-      z-index: 10;
-      padding: 72px 6vw 56px;
+    /* ── Navigation ── */
+    nav.top {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,12,16,.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
+    nav.top .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+      flex-wrap: wrap;
+    }
+    .back {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--bg);
+      background: var(--accent);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .back:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(57,255,110,.3); }
+    .links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .links a {
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--text-2);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: color .2s, background .2s;
+    }
+    .links a:hover { color: var(--text); background: var(--surface-2); }
+    .links a.active { color: var(--accent); background: var(--accent-soft); }
 
-    .header-tag {
-      display: inline-block;
-      font-size: 11px;
+    /* ── Hero ── */
+    .hero { padding: 96px 0 72px; }
+    .eyebrow {
+      font-size: .75rem;
       font-weight: 600;
       letter-spacing: .18em;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(57,255,110,.08);
-      border: 1px solid rgba(57,255,110,.2);
-      padding: 6px 14px;
-      border-radius: 100px;
-      margin-bottom: 28px;
-      opacity: 0;
-      animation: fadeUp .6s .1s forwards;
+      margin-bottom: 20px;
     }
-
     h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
       font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -.02em;
-      opacity: 0;
-      animation: fadeUp .7s .2s forwards;
+      line-height: 1;
+      letter-spacing: -.03em;
+      margin-bottom: 28px;
     }
     h1 span { color: var(--accent); }
-
-    .status-badge {
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px 32px;
+      justify-content: space-between;
+    }
+    .lead { color: var(--text-2); max-width: 520px; font-size: 1.05rem; }
+    .status {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-top: 22px;
-      font-size: 12px;
+      font-size: .8rem;
       font-weight: 600;
-      letter-spacing: .14em;
-      text-transform: uppercase;
       color: var(--accent);
-      background: rgba(57,255,110,.08);
+      background: var(--accent-soft);
       border: 1px solid rgba(57,255,110,.25);
-      padding: 8px 16px;
-      border-radius: 100px;
-      opacity: 0;
-      animation: fadeUp .7s .3s forwards;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .status-badge::before {
+    .status::before {
       content: '';
       width: 8px; height: 8px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(57,255,110,.6);
-      animation: statusPulse 2s infinite;
+      animation: pulse 2s infinite;
     }
-    @keyframes statusPulse {
-      0%   { box-shadow: 0 0 0 0 rgba(57,255,110,.55); }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(57,255,110,.6); }
       70%  { box-shadow: 0 0 0 10px rgba(57,255,110,0); }
       100% { box-shadow: 0 0 0 0 rgba(57,255,110,0); }
     }
 
-    a.status-badge { text-decoration: none; cursor: pointer; transition: background .25s, transform .25s, box-shadow .25s; }
-    a.status-badge:hover {
-      background: rgba(57,255,110,.18);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(57,255,110,.18);
+    /* ── Sections ── */
+    section { padding: 40px 0 72px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
-    .status-arrow { display: inline-block; transition: transform .25s; }
-    a.status-badge:hover .status-arrow { transform: translateY(3px); }
-    .exp-card.highlight .card-body { animation: cardFlash 1.6s ease; }
-    @keyframes cardFlash {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(57,255,110,0); }
-      30%      { box-shadow: 0 0 0 2px rgba(57,255,110,.7), 0 0 32px rgba(57,255,110,.25); }
+    .section-num {
+      font-family: 'Syne', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
     }
 
-    .org-info {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px 40px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    /* ── Entreprise ── */
+    .company {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
     }
-    .org-info dt {
-      font-size: 10px;
+    .logo-box {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 200px;
+      background: #fff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-fallback {
+      display: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: #0a0c10;
+    }
+    .company-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .company-sub { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+    .company-desc { color: var(--text-2); margin-bottom: 28px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .fact {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .fact dt {
+      font-size: .68rem;
       font-weight: 600;
       letter-spacing: .14em;
       text-transform: uppercase;
       color: var(--accent2);
       margin-bottom: 4px;
     }
-    .org-info dd { font-size: .9rem; font-weight: 500; }
+    .fact dd { font-size: .92rem; font-weight: 500; }
 
-    .header-sub {
-      margin-top: 16px;
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 480px;
-      opacity: 0;
-      animation: fadeUp .7s .35s forwards;
-    }
-
-    .filter-bar {
-      position: relative;
-      z-index: 10;
+    /* ── Missions ── */
+    .missions-meta {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      padding: 28px 6vw;
-      border-bottom: 1px solid var(--border);
-      opacity: 0;
-      animation: fadeUp .6s .5s forwards;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: 'Instrument Sans', sans-serif;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 8px 18px;
-      border-radius: 100px;
-      cursor: pointer;
-      transition: all .25s;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #0b0d11;
-    }
-
-    /* ── Phase sections ── */
-    .phase-section {
-      position: relative;
-      z-index: 10;
-      padding: 0 6vw;
-    }
-
-    .phase-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 40px 0 8px;
-      opacity: 0;
-      animation: fadeUp .6s forwards;
-    }
-
-    .phase-label {
-      font-family: 'Syne', sans-serif;
-      font-size: .65rem;
-      font-weight: 700;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(57,255,110,.07);
-      border: 1px solid rgba(57,255,110,.18);
-      padding: 5px 13px;
-      border-radius: 100px;
-      white-space: nowrap;
-    }
-
-    .phase-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .phase-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, var(--border), transparent);
-    }
-
-    /* ── Timeline ── */
-    .timeline {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      padding: 8px 0 40px;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 27px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
-      opacity: .2;
-    }
-
-    .exp-card {
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 0 28px;
-      padding-bottom: 32px;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity .55s ease, transform .55s ease;
-    }
-    .exp-card.visible { opacity: 1; transform: translateY(0); }
-    .exp-card.hidden { display: none !important; }
-
-    .dot-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .dot {
-      width: 14px; height: 14px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 0 3px rgba(57,255,110,.22);
-      flex-shrink: 0;
-      margin-top: 22px;
-      transition: transform .3s;
-    }
-    .exp-card:hover .dot { transform: scale(1.4); }
-
-    .card-body {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      transition: border-color .3s, transform .3s, box-shadow .3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .card-body::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(57,255,110,.04) 0%, transparent 60%);
-      opacity: 0;
-      transition: opacity .3s;
-      pointer-events: none;
-    }
-    .exp-card:hover .card-body {
-      border-color: rgba(57,255,110,.3);
-      transform: translateX(6px);
-      box-shadow: 0 12px 40px rgba(0,0,0,.35);
-    }
-    .exp-card:hover .card-body::after { opacity: 1; }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .company-logo {
-      width: 52px; height: 52px;
-      border-radius: 12px;
-      background: #fff;
-      display: flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      padding: 5px;
-      position: relative;
-      transition: border-color .2s, box-shadow .2s;
+      gap: 12px;
+      margin-bottom: 24px;
     }
-    .company-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .company-logo.placeholder {
-      background: linear-gradient(135deg, #1e2535, #2a3050);
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--accent);
-      padding: 0;
-    }
-
-    .card-meta { flex: 1; }
-
-    .card-period {
+    .period { font-size: .9rem; color: var(--text-2); }
+    .period strong { color: var(--text); font-weight: 600; }
+    .badge-done {
       font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .card-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-    .card-company { font-size: .85rem; color: var(--muted); }
-
-    .badge {
-      font-size: .68rem;
       font-weight: 600;
       letter-spacing: .08em;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 100px;
-      border: 1px solid;
-      white-space: nowrap;
-      flex-shrink: 0;
+      color: #4ade80;
+      background: rgba(74,222,128,.08);
+      border: 1px solid rgba(74,222,128,.3);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
-    .badge-green  { color: #4ade80; border-color: rgba(74,222,128,.3); background: rgba(74,222,128,.07); }
-    .badge-blue   { color: #60a5fa; border-color: rgba(96,165,250,.3); background: rgba(96,165,250,.07); }
-    .badge-yellow { color: var(--accent); border-color: rgba(57,255,110,.3); background: rgba(57,255,110,.07); }
 
-    .card-location {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: .78rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    .card-location svg { opacity: .5; }
-
-    .missions-toggle {
-      background: none;
-      border: none;
-      color: var(--accent2);
-      font-family: 'Instrument Sans', sans-serif;
-      font-size: .82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0;
-      transition: color .2s;
-    }
-    .missions-toggle:hover { color: var(--accent); }
-    .missions-toggle .arrow {
-      display: inline-block;
-      transition: transform .3s;
-      font-size: .65rem;
-    }
-    .missions-toggle.open .arrow { transform: rotate(90deg); }
-
-    .missions-list {
-      margin-top: 14px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      animation: fadeUp .3s forwards;
-    }
-    .missions-list.open { display: flex; }
-    .missions-list li {
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
       list-style: none;
-      display: flex;
-      gap: 10px;
-      font-size: .88rem;
-      color: #a8afc0;
-      line-height: 1.5;
     }
-    .missions-list li::before {
-      content: '▸';
+    .mission {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color .25s, transform .25s;
+    }
+    .mission:hover { border-color: rgba(57,255,110,.35); transform: translateY(-3px); }
+    .mission-num {
+      font-family: 'Syne', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
       color: var(--accent);
-      font-size: .7rem;
-      margin-top: 3px;
-      flex-shrink: 0;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-soft);
+      border-radius: 10px;
     }
+    .mission p { color: var(--text-2); font-size: .95rem; line-height: 1.65; }
+    .mission p b { color: var(--text); font-weight: 600; }
 
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 18px;
-    }
-    .tag {
-      font-size: .7rem;
+    .stack-label {
+      margin-top: 32px;
+      font-size: .72rem;
       font-weight: 600;
-      letter-spacing: .06em;
+      letter-spacing: .14em;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 6px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: .82rem;
+      font-weight: 500;
+      color: #9cc4ff;
       background: rgba(79,142,247,.08);
-      color: #7fb0ff;
-      border: 1px solid rgba(79,142,247,.15);
+      border: 1px solid rgba(79,142,247,.2);
+      padding: 6px 12px;
+      border-radius: 8px;
     }
 
     footer {
       position: relative;
-      z-index: 10;
-      text-align: center;
-      padding: 32px;
-      font-size: .78rem;
-      color: var(--muted);
+      z-index: 1;
       border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--muted);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 720px) {
+      .hero { padding: 64px 0 48px; }
+      .company { grid-template-columns: 1fr; padding: 24px; }
+      .logo-box { max-width: 140px; }
+      .section-title { font-size: 1.35rem; }
     }
 
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-
-    @media (max-width: 600px) {
-      .timeline::before { left: 19px; }
-      .exp-card { grid-template-columns: 40px 1fr; gap: 0 14px; }
-      .card-body { padding: 18px; }
-      .card-top { flex-wrap: wrap; }
-      h1 { font-size: 2.2rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
-
-    :root {
-      --nav-bg: rgba(11,13,17,.88);
-    }
-  </style>
-  <style>
-    .site-nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 998;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 52px 20px 0;
-      pointer-events: none;
-    }
-    .site-nav a {
-      pointer-events: auto;
-      font-family: 'Syne', sans-serif;
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: #e8e9f0;
-      background: rgba(26,27,36,.85);
-      border: 1px solid #252633;
-      border-radius: 20px;
-      padding: 6px 14px;
-      text-decoration: none;
-      backdrop-filter: blur(12px);
-      transition: background .2s, border-color .2s, color .2s, transform .2s;
-    }
-    .site-nav a:hover {
-      background: rgba(57,255,110,.12);
-      border-color: rgba(57,255,110,.35);
-      color: #39ff6e;
-      transform: translateY(-2px);
-    }
-  </style>
-<style>
-    .block { margin-bottom: 40px; }
-    .company-desc { font-size: .92rem; color: #a8afc0; line-height: 1.75; }
-    .org-info { margin-top: 20px; }
-    .coming { display: flex; align-items: center; gap: 18px; border-style: dashed; }
-    .coming-ico { font-size: 1.8rem; }
   </style>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;right:0;z-index:999;display:flex;justify-content:center;padding:14px 0;pointer-events:none;">
-  <a href="index.html" style="pointer-events:auto;display:inline-flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0e0f14;background:#39ff6e;border:none;border-radius:30px;padding:10px 24px;text-decoration:none;box-shadow:0 4px 20px rgba(57,255,110,.35);transition:background .2s,transform .2s,box-shadow .2s;" onmouseover="this.style.background='#4dff80';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 24px rgba(57,255,110,.5)';" onmouseout="this.style.background='#39ff6e';this.style.transform='translateY(0)';this.style.boxShadow='0 4px 20px rgba(57,255,110,.35)';">
-    <span>←</span> Accueil
-  </a>
-</div>
-<div class="site-nav">
-  <a href="experiences.html">💼 Expériences</a>
-  <a href="formation.html">🎓 Formation</a>
-  <a href="Identite.html">👤 Identité</a>
-  <a href="Projets.html">🚀 Projets</a>
-</div>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<nav class="top">
+  <div class="wrap">
+    <a href="index.html" class="back">← Accueil</a>
+    <div class="links">
+      <a href="experiences.html" class="active">Expériences</a>
+      <a href="formation.html">Formation</a>
+      <a href="Identite.html">Identité</a>
+      <a href="Projets.html">Projets</a>
+    </div>
+  </div>
+</nav>
 
-<header>
-  <div class="header-tag">Portfolio · Alternance</div>
-  <h1>Mon<br/><span>Alternance</span></h1>
-  <span class="status-badge">Alternance en cours</span>
-  <p class="header-sub">Présentation de l'entreprise qui m'accueille en 2<sup>e</sup> année de BTS SIO SISR et des missions qui me sont confiées.</p>
+<header class="hero wrap">
+  <p class="eyebrow">Portfolio · Alternance</p>
+  <h1>Mon <span>alternance</span></h1>
+  <div class="hero-row">
+    <p class="lead">L'entreprise qui m'accueille en 2<sup>e</sup> année de BTS SIO SISR, et les missions qui me sont confiées.</p>
+    <span class="status">Alternance en cours</span>
+  </div>
 </header>
 
-<div class="phase-section">
-  <div class="phase-header" style="animation-delay:.4s">
-    <span class="phase-label">Entreprise</span>
-    <span class="phase-title">Présentation</span>
-    <span class="phase-line"></span>
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">L'entreprise</h2>
   </div>
 
-  <div class="card-body block">
-    <div class="card-top">
-      <div class="company-logo">
-        <img src="dgfip.png" alt="DGFIP" onerror="this.parentElement.classList.add('placeholder');this.parentElement.innerHTML='DGFIP'"/>
-      </div>
-      <div class="card-meta">
-        <div class="card-period">12 Octobre – 30 Octobre 2026</div>
-        <div class="card-title">Apprenti Informaticien</div>
-        <div class="card-company">DDFIP Moulins — DGFIP</div>
-      </div>
-      <span class="badge badge-blue">Informatique</span>
+  <article class="company reveal">
+    <div class="logo-box">
+      <img src="dgfip.png" alt="Logo DGFiP"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <span class="logo-fallback">DGFiP</span>
     </div>
 
-    <p class="company-desc">La Direction générale des Finances publiques (DGFIP) est une administration du ministère de l'Économie et des Finances. Elle gère l'impôt des particuliers et des entreprises, la comptabilité publique et le paiement des dépenses de l'État et des collectivités. La DDFIP de Moulins en est l'échelon départemental, avec des agents à qui le service informatique fournit postes et assistance.</p>
+    <div>
+      <h3 class="company-name">Apprenti Informaticien</h3>
+      <p class="company-sub">DDFiP Moulins — Direction générale des Finances publiques</p>
+      <p class="company-desc">
+        La DGFiP est une administration du ministère de l'Économie et des Finances. Elle gère l'impôt des particuliers et des entreprises, la comptabilité publique, et le paiement des dépenses de l'État et des collectivités. La DDFiP de Moulins en est l'échelon départemental, où le service informatique fournit postes et assistance aux agents.
+      </p>
 
-    <dl class="org-info">
-      <div><dt>Lieu</dt><dd>DDFIP Moulins — 9 avenue Victor Hugo, 03000 Moulins</dd></div>
-      <div><dt>Secteur</dt><dd>Fonction publique</dd></div>
-      <div><dt>Poste</dt><dd>Apprenti Informaticien</dd></div>
-      <div><dt>Formation</dt><dd>BTS SIO option SISR</dd></div>
-    </dl>
-  </div>
-</div>
-
-<div class="phase-section">
-  <div class="phase-header" style="animation-delay:.55s">
-    <span class="phase-label">Missions</span>
-    <span class="phase-title">Missions en alternance</span>
-    <span class="phase-line"></span>
-  </div>
-
-  <div class="card-body block">
-    <div class="card-top">
-      <div class="card-meta">
-        <div class="card-period">12 Octobre – 30 Octobre 2026</div>
-        <div class="card-title">Missions réalisées</div>
-        <div class="card-company">DDFIP Moulins — Service informatique</div>
-      </div>
-      <span class="badge badge-green">Terminé</span>
+      <dl class="facts">
+        <div class="fact"><dt>Lieu</dt><dd>9 avenue Victor Hugo, 03000 Moulins</dd></div>
+        <div class="fact"><dt>Secteur</dt><dd>Fonction publique</dd></div>
+        <div class="fact"><dt>Poste</dt><dd>Apprenti Informaticien</dd></div>
+        <div class="fact"><dt>Formation</dt><dd>BTS SIO option SISR</dd></div>
+      </dl>
     </div>
+  </article>
+</section>
 
-    <button class="missions-toggle" onclick="toggleMissions(this)">
-      <span class="arrow">▶</span> Voir les 5 missions
-    </button>
-
-    <ul class="missions-list">
-      <li>Sauvegardes quotidiennes ou hebdomadaires à Yzeure ou Moulins (utilisation de la solution Bacula).</li>
-      <li>Actualisation du parc informatique (écrans, stations d'accueil, PC portables et téléphones) sur le logiciel Sigma et sur OCS Inventory.</li>
-      <li>Affectation et traitement des différentes demandes (tickets) de différents services sur Oméga assist.</li>
-      <li>Création d'utilisateurs avec mise en place de leurs lecteurs réseaux et de leurs habilitations (utilisation de BAOS et MADHRAS).</li>
-      <li>Mise en place d'un PC avec le système d'exploitation à l'aide d'une clé bootable de la DGFiP et d'un tutoriel (configuration du BIOS, étiquetage, OCS Inventory avec mise à jour des logiciels nécessaires).</li>
-    </ul>
-
-    <div class="card-tags">
-      <span class="tag">Bacula</span>
-      <span class="tag">Sigma</span>
-      <span class="tag">OCS Inventory</span>
-      <span class="tag">Oméga assist</span>
-      <span class="tag">BAOS</span>
-      <span class="tag">MADHRAS</span>
-    </div>
+<section class="wrap">
+  <div class="section-head reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Missions réalisées</h2>
   </div>
-</div>
+
+  <div class="missions-meta reveal">
+    <p class="period"><strong>12 – 30 octobre 2026</strong> · DDFiP Moulins, service informatique</p>
+    <span class="badge-done">Terminé</span>
+  </div>
+
+  <ol class="mission-grid">
+    <li class="mission reveal">
+      <span class="mission-num">01</span>
+      <p><b>Sauvegardes</b> quotidiennes ou hebdomadaires à Yzeure ou Moulins, avec la solution Bacula.</p>
+    </li>
+    <li class="mission reveal">
+      <span class="mission-num">02</span>
+      <p><b>Inventaire du parc</b> informatique (écrans, stations d'accueil, PC portables, téléphones) avec Sigma et OCS Inventory.</p>
+    </li>
+    <li class="mission reveal">
+      <span class="mission-num">03</span>
+      <p><b>Traitement des tickets</b> émis par les différents services, via Oméga assist.</p>
+    </li>
+    <li class="mission reveal">
+      <span class="mission-num">04</span>
+      <p><b>Création d'utilisateurs</b> avec mise en place de leurs lecteurs réseau et de leurs habilitations, via BAOS et MADHRAS.</p>
+    </li>
+    <li class="mission reveal">
+      <span class="mission-num">05</span>
+      <p><b>Déploiement d'un poste</b> à partir d'une clé bootable DGFiP et d'un tutoriel : configuration du BIOS, étiquetage, mise à jour des logiciels via OCS Inventory.</p>
+    </li>
+  </ol>
+
+  <p class="stack-label reveal">Outils utilisés</p>
+  <div class="tags reveal">
+    <span class="tag">Bacula</span>
+    <span class="tag">Sigma</span>
+    <span class="tag">OCS Inventory</span>
+    <span class="tag">Oméga assist</span>
+    <span class="tag">BAOS</span>
+    <span class="tag">MADHRAS</span>
+  </div>
+</section>
 
 <footer>Portfolio — Alternance</footer>
 
 <script>
-  const cursor = document.getElementById('cursor');
-  const ring   = document.getElementById('cursorRing');
-  let rx = 0, ry = 0, mx = 0, my = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  (function animCursor() {
-    rx += (mx - rx) * .15;
-    ry += (my - ry) * .15;
-    cursor.style.left = mx + 'px';
-    cursor.style.top  = my + 'px';
-    ring.style.left   = rx + 'px';
-    ring.style.top    = ry + 'px';
-    requestAnimationFrame(animCursor);
-  })();
-
-  function toggleMissions(btn) {
-    const list = btn.nextElementSibling;
-    const isOpen = list.classList.toggle('open');
-    btn.classList.toggle('open', isOpen);
-    btn.innerHTML = isOpen
-      ? '<span class="arrow">▶</span> Masquer les missions'
-      : '<span class="arrow">▶</span> Voir les 5 missions';
+  // Apparition progressive des éléments au défilement
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('visible'));
   }
 </script>
 
