@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Tom Bourricant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: var(--t0);
+      --bg2: var(--t1);
+      --surface: var(--t2);
+      --border: var(--t3);
+      --yellow: var(--t4);
+      --yellow-dim: var(--t5);
+      --yellow-border: var(--t6);
+      --text: var(--t7);
+      --muted: var(--t8);
+      --muted2: var(--t9);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BRUIT DE FOND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HALO GLOW ── */
+    .glow {
+      position: fixed;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--t10) 0%, transparent 70%);
+      top: -200px;
+      right: -150px;
+      pointer-events: none;
+      z-index: 0;
+      animation: haloPulse 6s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .6; transform: scale(1.1); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: var(--t11);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--yellow); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 40px 80px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      background: var(--yellow-dim);
+      border: 1px solid var(--yellow-border);
+      padding: 7px 18px;
+      border-radius: 30px;
+      margin-bottom: 36px;
+      animation: fadeDown .7s both;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -.04em;
+      margin-bottom: 28px;
+      animation: fadeDown .7s .08s both;
+    }
+    .hero h1 .gold { color: var(--yellow); }
+    .hero h1 .line2 {
+      display: block;
+      color: var(--muted);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .hero-sub {
+      max-width: 520px;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 52px;
+      animation: fadeDown .7s .16s both;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 500; }
+
+    /* CTA CARDS */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 180px);
+      gap: 14px;
+      animation: fadeDown .7s .24s both;
+    }
+
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-decoration: none;
+      color: var(--text);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .2s, transform .25s, background .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--yellow-dim);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .cta-card:hover {
+      border-color: var(--yellow-border);
+      transform: translateY(-4px);
+    }
+    .cta-card:hover::before { opacity: 1; }
+
+    .cta-card .c-ico {
+      font-size: 1.6rem;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-card .c-title {
+      font-family: 'Syne', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      color: var(--text);
+    }
+    .cta-card .c-sub {
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-card.primary {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      grid-column: span 3;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+    }
+    .cta-card.primary:hover { transform: translateY(-4px); background: var(--t12); border-color: var(--t12); }
+    .cta-card.primary::before { display: none; }
+    .cta-card.primary .c-title { color: var(--t13); font-size: 1rem; }
+    .cta-card.primary .c-sub { color: var(--t14); }
+    .cta-card.primary .c-arrow { font-size: 1.3rem; }
+
+    /* ── SECTION STATS ── */
+    .stats {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px 100px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      text-align: center;
+      animation: fadeUp .6s both;
+    }
+    .stat-card:nth-child(2) { animation-delay: .1s; }
+    .stat-card:nth-child(3) { animation-delay: .2s; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--yellow);
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-lbl {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px;
+      font-size: .78rem;
+      color: var(--muted2);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .cta-grid { grid-template-columns: 1fr; }
+      .cta-card.primary { grid-column: span 1; }
+      .stats { grid-template-columns: 1fr; padding: 0 20px 80px; }
+    }
+  </style>
+<style id="theme">
+:root{color-scheme:dark;--t0:#0e0f14;--t1:#13141b;--t2:#1a1b24;--t3:#252633;--t4:#488eff;--t5:rgba(72,142,255,0.12);--t6:rgba(72,142,255,0.35);--t7:#e8e9f0;--t8:#6b6d80;--t9:#4a4c5e;--t10:rgba(72,142,255,0.1);--t11:rgba(14,15,20,0.85);--t12:#5c9bff;--t13:#0a101a;--t14:rgba(10,16,26,0.6);}
+:root[data-theme="light"]{color-scheme:light;--t0:#f2f3f6;--t1:#f9f9fb;--t2:#ffffff;--t3:#d0d1dd;--t4:#1557c1;--t5:rgba(21,87,193,0.12);--t6:rgba(21,87,193,0.35);--t7:#161822;--t8:#626375;--t9:#5e6178;--t10:rgba(21,87,193,0.1);--t11:rgba(242,243,246,0.85);--t12:#1557c1;--t13:#f1f4f9;--t14:rgba(241,244,249,0.6);}
+body,body *{transition-property:background-color,border-color,color,transform,opacity,box-shadow}
+.cursor,.cursor-ring{display:none!important}
+body{cursor:auto!important} a,button{cursor:pointer!important}
+:focus-visible{outline:2px solid #3b82f6;outline-offset:3px}
+#themeBtn{position:fixed;right:18px;bottom:18px;z-index:10000;padding:11px 16px;border-radius:999px;border:1px solid #3b82f6;background:#1d4ed8;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media print{#themeBtn{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a class="nav-logo" href="#">Tom <span>BOURRICANT</span></a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-tag">✦ Portfolio · 2025–2027</div>
+
+  <h1>
+    Tom <span class="gold">Bourricant</span>
+    <span class="line2">Étudiant BTS SIO SISR</span>
+  </h1>
+
+  <p class="hero-sub">
+  En formation au Lycée Albert Londres, Cusset.
+  </p>
+
+  <div class="cta-grid">
+    <a class="cta-card primary" href="Identite.html">
+      <div>
+        <div class="c-title">Découvrir mon profil</div>
+        <div class="c-sub">Identité, objectifs, CV</div>
+      </div>
+      <span class="c-arrow">→</span>
+    </a>
+
+    <a class="cta-card" href="formation.html">
+      <span class="c-ico">🎓</span>
+      <div class="c-title">Ma Formation</div>
+      <div class="c-sub">BTS SIO SISR</div>
+    </a>
+
+    <a class="cta-card" href="experiences.html">
+      <span class="c-ico">💼</span>
+      <div class="c-title">Expériences</div>
+      <div class="c-sub">Stages & pro</div>
+    </a>
+
+    <a class="cta-card" href="Projets.html">
+      <span class="c-ico">🚀</span>
+      <div class="c-title">Projets</div>
+      <div class="c-sub">Réalisations</div>
+    </a>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">2</div>
+    <div class="stat-lbl">Années de formation<br>BTS SIO SISR</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">4</div>
+    <div class="stat-lbl">Sections du portfolio<br>à explorer</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">∞</div>
+    <div class="stat-lbl">Curiosité pour les<br>réseaux & la cybersécurité</div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Tom Bourricant · Portfolio BTS SIO SISR · Lycée Albert Londres, Cusset
+</footer>
+
+<button id="themeBtn" type="button"></button>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('themeBtn');
+  function label(){b.textContent=r.dataset.theme==='light'?'🌙 Mode noir':'☀️ Mode blanc';}
+  b.onclick=function(){
+    var t=r.dataset.theme==='light'?'dark':'light';
+    r.dataset.theme=t;label();
+    try{localStorage.setItem('theme',t)}catch(e){}
+  };
+  addEventListener('storage',function(e){if(e.key==='theme'){r.dataset.theme=e.newValue;label();}});
+  label();
+})();
+</script>
+</body>
+</html>
