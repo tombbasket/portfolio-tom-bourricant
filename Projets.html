@@ -6,7 +6,7 @@
   <title>Mes Projets — Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#0e0f14;--bg2:#13141b;--surface:#1a1b24;--line:#252633;--green:#39ff6e;--green-dim:rgba(57,255,110,.12);--green-line:rgba(57,255,110,.3);--text:#e8e9f0;--muted:#6b6d80;--muted2:#4a4c5e}
+    :root{--bg:#0e0f14;--bg2:#13141b;--surface:#1a1b24;--line:#252633;--green:#3b8eff;--green-dim:rgba(59,142,255,.12);--green-line:rgba(59,142,255,.3);--text:#e8e9f0;--muted:#6b6d80;--muted2:#4a4c5e}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;padding-top:64px}
@@ -29,17 +29,17 @@
     .accordion-trigger{cursor:pointer;font:500 .85rem 'DM Sans',sans-serif;padding:9px 40px 9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%;text-align:left;display:flex;align-items:center;gap:8px;position:relative;user-select:none;transition:border-color .2s,box-shadow .2s}
     .accordion-trigger::after{content:'';position:absolute;right:14px;top:50%;transform:translateY(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--muted);transition:transform .25s}
     .accordion-trigger.open::after{transform:translateY(-50%) rotate(180deg)}
-    .accordion-trigger:hover,.accordion-trigger.open{border-color:var(--green-line);box-shadow:0 0 0 3px rgba(57,255,110,.08)}
+    .accordion-trigger:hover,.accordion-trigger.open{border-color:var(--green-line);box-shadow:0 0 0 3px rgba(59,142,255,.08)}
     .accordion-panel{position:absolute;top:calc(100% + 6px);left:0;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:50;box-shadow:0 16px 48px rgba(0,0,0,.6);max-height:0;opacity:0;pointer-events:none;transform:translateY(-6px);transition:max-height .35s cubic-bezier(.4,0,.2,1),opacity .25s,transform .25s}
     .accordion-panel.open{max-height:70vh;overflow-y:auto;opacity:1;pointer-events:auto;transform:none}
     .acc-all{padding:11px 16px;font-size:.85rem;font-weight:500;cursor:pointer;border-bottom:1px solid var(--line)}
-    .acc-all:hover{background:rgba(57,255,110,.06)}
+    .acc-all:hover{background:rgba(59,142,255,.06)}
     .acc-all.selected{color:var(--green)}
     .acc-year{cursor:pointer;transition:background .15s,color .15s;padding:10px 16px 6px;font-size:.63rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);border-bottom:1px solid var(--line)}
-    .acc-year:hover{background:rgba(57,255,110,.05);color:var(--text)}
+    .acc-year:hover{background:rgba(59,142,255,.05);color:var(--text)}
     .acc-year.selected{color:var(--green)}
     .acc-semester{padding:9px 16px 9px 20px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;border-bottom:1px solid var(--line);transition:background .15s,color .15s}
-    .acc-semester:hover{background:rgba(57,255,110,.05);color:var(--text)}
+    .acc-semester:hover{background:rgba(59,142,255,.05);color:var(--text)}
     .acc-semester.sem-open{color:var(--green)}
     .sem-arrow{border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;transition:transform .25s;flex-shrink:0}
     .sem-open .sem-arrow{transform:rotate(180deg)}
@@ -51,13 +51,13 @@
     .acc-missions.sem-open{max-height:900px}
     .acc-item{padding:8px 16px 8px 32px;font-size:.82rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(37,38,51,.6);transition:background .15s,color .15s}
     .acc-item:last-child{border-bottom:none}
-    .acc-item:hover{background:rgba(57,255,110,.07);color:var(--text)}
+    .acc-item:hover{background:rgba(59,142,255,.07);color:var(--text)}
     .acc-item.selected{color:var(--green);background:var(--green-dim)}
     .acc-icon{flex-shrink:0;font-size:13px}
     .grid{padding:0 56px 100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px}
     .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;animation:fadeUp .45s both;transition:transform .3s cubic-bezier(.34,1.4,.64,1),border-color .2s,box-shadow .3s}
     .card::after{content:'';position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--green-line),transparent);opacity:0;transition:opacity .3s}
-    .card:hover{transform:translateY(-5px);border-color:rgba(57,255,110,.25);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(57,255,110,.08)}
+    .card:hover{transform:translateY(-5px);border-color:rgba(59,142,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(59,142,255,.08)}
     .card:hover::after{opacity:1}
     @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
     .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -78,11 +78,11 @@
     .site-nav a,.home{pointer-events:auto;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:.2s}
     .site-nav a{font-size:.72rem;color:var(--text);background:rgba(26,27,36,.85);border:1px solid var(--line);border-radius:20px;padding:6px 14px;backdrop-filter:blur(12px)}
     .site-nav a:hover{background:var(--green-dim);border-color:var(--green-line);color:var(--green);transform:translateY(-2px)}
-    .home{font-size:.82rem;color:var(--bg);background:var(--green);border-radius:30px;padding:10px 24px;box-shadow:0 4px 20px rgba(57,255,110,.35)}
-    .home:hover{background:#4dff80;transform:translateY(-2px);box-shadow:0 6px 24px rgba(57,255,110,.5)}
+    .home{font-size:.82rem;color:var(--bg);background:var(--green);border-radius:30px;padding:10px 24px;box-shadow:0 4px 20px rgba(59,142,255,.35)}
+    .home:hover{background:#60a5fa;transform:translateY(-2px);box-shadow:0 6px 24px rgba(59,142,255,.5)}
     .cursor,.cursor-ring{border-radius:50%;position:fixed;pointer-events:none;transform:translate(-50%,-50%)}
     .cursor{width:10px;height:10px;background:var(--green);z-index:9999;mix-blend-mode:difference}
-    .cursor-ring{width:36px;height:36px;border:1.5px solid rgba(57,255,110,.45);z-index:9998}
+    .cursor-ring{width:36px;height:36px;border:1.5px solid rgba(59,142,255,.45);z-index:9998}
     .filter-bar{max-width:1200px;margin:0 auto 36px;padding:0 56px;display:flex;flex-wrap:wrap;gap:8px}
     .filter-btn{cursor:pointer;font:500 .78rem 'DM Sans',sans-serif;padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--muted);transition:.2s}
     .filter-btn:hover{color:var(--text);border-color:var(--green-line)}
@@ -100,6 +100,16 @@
     .card:nth-child(9){animation-delay:0.52s}
     .card:nth-child(10){animation-delay:0.58s}
     .card:nth-child(n+11){animation-delay:.64s}
+    .theme-btn{position:fixed;right:20px;bottom:20px;z-index:1000;cursor:pointer;font:700 .85rem 'DM Sans',sans-serif;padding:12px 18px;border-radius:30px;border:1px solid #3b82f6;background:#1d4ed8;color:#fff;box-shadow:0 4px 20px rgba(59,142,255,.4)}
+    .theme-btn:hover{transform:translateY(-2px)}
+    html.clair{--bg:#ffffff;--bg2:#f1f4f9;--surface:#f8fafc;--line:#dde3ed;--green:#1d5fd6;--green-dim:rgba(29,95,214,.09);--green-line:rgba(29,95,214,.35);--text:#111522;--muted:#545a70;--muted2:#6b7188}
+    .clair header p{color:var(--muted)!important}
+    .clair header a{color:var(--green)!important}
+    .clair .site-nav a{background:rgba(255,255,255,.9)}
+    .clair .acc-item{border-bottom-color:var(--line)}
+    .clair .accordion-panel{box-shadow:0 16px 40px rgba(20,30,60,.15)}
+    .clair .card:hover{box-shadow:0 16px 36px rgba(20,30,60,.14)}
+    .clair .cursor{mix-blend-mode:normal}
   </style>
 </head>
 <body>
@@ -117,7 +127,7 @@
 <header style="text-align:center">
   <div class="tag">Portfolio · Projets</div>
   <h1><span>Mes </span><span class="gold">Projets</span><br><span>Scolaires</span></h1>
-  <a href="Veille.html" style="display:inline-block;margin:8px 0 20px;padding:8px 16px;border-radius:100px;border:1px solid rgba(57,255,110,.25);background:rgba(57,255,110,.08);color:#39ff6e;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none">● Veille technologique →</a>
+  <a href="Veille.html" style="display:inline-block;margin:8px 0 20px;padding:8px 16px;border-radius:100px;border:1px solid rgba(59,142,255,.25);background:rgba(59,142,255,.08);color:#3b8eff;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none">● Veille technologique →</a>
   <p style="max-width:640px;margin:0 auto;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.15rem;color:#a8afc0">Missions réalisées au lycée dans le cadre de mon BTS SIO SISR.</p>
 </header>
 
@@ -821,6 +831,24 @@
     ring.style.left = rx + 'px';
     ring.style.top = ry + 'px';
     requestAnimationFrame(animCursor);
+  })();
+</script>
+<button type="button" class="theme-btn" id="themeBtn"></button>
+<script>
+  (function () {
+    const btn = document.getElementById('themeBtn');
+    function appliquer(clair) {
+      document.documentElement.classList.toggle('clair', clair);
+      btn.textContent = clair ? '🌙 Mode noir' : '☀️ Mode blanc';
+    }
+    let clair = false;
+    try { clair = localStorage.getItem('theme') === 'clair'; } catch (e) {}
+    appliquer(clair);
+    btn.addEventListener('click', () => {
+      clair = !clair;
+      appliquer(clair);
+      try { localStorage.setItem('theme', clair ? 'clair' : 'noir'); } catch (e) {}
+    });
   })();
 </script>
 </body>
